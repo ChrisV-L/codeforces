@@ -1,0 +1,47 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define tourist ios::sync_with_stdio(false); cin.tie(nullptr)
+
+#define ll long long
+#define ull unsigned long long
+#define ld long double
+
+#define all(x) (x).begin(), (x).end()
+#define rall(x) (x).rbegin(), (x).rend()
+#define sz(x) ((int)(x).size())
+
+#define rep(i,a,b) for(int i=(a); i<(b); ++i)
+#define per(i,a,b) for(int i=(a); i>=(b); --i)
+
+#define pb push_back
+#define eb emplace_back
+#define chris return 0
+
+#define fi first
+#define se second
+
+const ll MOD = 998244353;
+const int SZ = 6;
+
+int main() {
+    tourist;
+    int t; cin >> t;
+    while (t--) {
+        int n; cin >> n;
+        vector<pair<int,int>> v;
+        rep(i,1,n+1) {
+            int x; cin >> x;
+            v.eb(x, i);
+        }
+        sort(all(v));
+        bool ok = true;
+        rep(i,1,n) {
+            int p0 = v[i-1].se % 2;
+            int p1 = v[i].se % 2;
+            if (p0 == p1) { ok = false; break; }
+        }
+        cout << (ok ? "YES" : "NO") << '\n';
+    }
+    chris;
+}
